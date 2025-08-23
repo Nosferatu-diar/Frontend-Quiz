@@ -1,7 +1,4 @@
-// react hooks
 import { useEffect, useState } from 'react'
-
-// rrd imports
 import { Link, useParams } from 'react-router-dom'
 
 const toggleMode = () => {
