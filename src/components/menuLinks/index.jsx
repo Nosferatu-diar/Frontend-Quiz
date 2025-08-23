@@ -9,31 +9,32 @@ const MenuLinks = () => {
 		data: quizzes,
 		error,
 		isPending,
-	} = useFetch('https://json-api.uz/api/project/Levi-Frontend-Quiz/quizzes')
-
-	console.log(quizzes, error, isPending)
+	} = useFetch('https://6867851de3fefb261edef986.mockapi.io/quizzes')
 
 	return (
 		<div>
-			{isPending && <h1>Loading...</h1>}
 			{error && <h1>{error}</h1>}
-			<div className='menu-list'>
-				{quizzes &&
-					quizzes.data.map(item => {
-						return (
-							<Link
-								to={`/quiz/${item.title}`}
-								key={item.title}
-								className='menu-item header-lego'
-							>
-								<figure style={{ backgroundColor: item.color }}>
-									<img src={item.icon} alt={item.title} />
-								</figure>
-								<span>{item.title}</span>
-							</Link>
-						)
-					})}
-			</div>
+			{isPending ? (
+				<h1>Data is loading!...</h1>
+			) : (
+				<div className='menu-list'>
+					{quizzes &&
+						quizzes.map(item => {
+							return (
+								<Link
+									to={`/quiz/${item.title}`}
+									key={item.title}
+									className='menu-item header-lego'
+								>
+									<figure style={{ backgroundColor: item.color }}>
+										<img src={item.icon} alt={item.title} />
+									</figure>
+									<span>{item.title}</span>
+								</Link>
+							)
+						})}
+				</div>
+			)}
 		</div>
 	)
 }
